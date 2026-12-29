@@ -1,0 +1,1868 @@
+{
+  "schema_version": "3.0",
+  "mode": "mock",
+  "config": {
+    "interval_seconds": 30,
+    "max_side": 768,
+    "jpeg_quality": 80,
+    "inference": {
+      "provider": "mock",
+      "model": "mock-v1",
+      "scenario": "perfect"
+    }
+  },
+  "note": "Synthetic mock responses, latency and illustrative budget. No real performance claims.",
+  "baseline": {
+    "schema_version": "3.0",
+    "mode": "mock",
+    "sequence_count": 1,
+    "interval_seconds": 30,
+    "max_side": 768,
+    "events": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "matches": [
+        {
+          "expected_event_id": "expected-reception-0330",
+          "predicted_event_id": "mock-reception-30-base",
+          "detection_delay_seconds": 0.0,
+          "start_error_seconds": 0.0,
+          "expected_frame_id": "reception-0330",
+          "predicted_frame_id": "reception-0330",
+          "sequence_id": "reception"
+        }
+      ],
+      "missed": [],
+      "extra": [],
+      "detection_delay_seconds": [
+        0.0
+      ],
+      "mean_delay_seconds": 0.0
+    },
+    "frames": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tn": 3,
+      "sampled": 15,
+      "unknown": 1,
+      "errors": 0,
+      "missing": 0,
+      "excluded_truth": 1,
+      "unknown_rate": 0.06666666666666667,
+      "error_rate": 0.0,
+      "problems": [
+        {
+          "sequence_id": "reception",
+          "frame_id": "reception-0390",
+          "timestamp": "2026-12-19T10:06:30Z",
+          "expected_occupied": null,
+          "predicted_occupied": null,
+          "status": "unknown",
+          "issue": "excluded_truth",
+          "reason": "mock unknown"
+        }
+      ]
+    },
+    "performance": {
+      "latency_count": 15,
+      "mean_latency_ms": 240,
+      "median_latency_ms": 240,
+      "p95_latency_ms": 240,
+      "known_cost_usd": 0.0,
+      "known_cost_count": 15,
+      "missing_cost_count": 0,
+      "total_cost_usd": 0.0
+    },
+    "sequences": [
+      {
+        "sequence_id": "reception",
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 0,
+        "frames": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tn": 3
+        },
+        "events": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "missed_event_ids": [],
+        "extra_event_ids": []
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 15,
+      "max_side": 384,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-reception-0315",
+            "camera_id": "C2",
+            "zone_id": "Z2",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T10:00:15Z",
+            "observed_at": "2026-12-19T10:05:15Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "reception-0315",
+            "end_reason": null
+          }
+        ],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9565217391304348,
+        "f1": 0.9777777777777777,
+        "tn": 4,
+        "sampled": 29,
+        "unknown": 2,
+        "errors": 1,
+        "missing": 0,
+        "excluded_truth": 2,
+        "unknown_rate": 0.06896551724137931,
+        "error_rate": 0.034482758620689655,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0120",
+            "timestamp": "2026-12-19T10:02:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "error",
+            "issue": "missed_empty",
+            "reason": "mock error"
+          },
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0375",
+            "timestamp": "2026-12-19T10:06:15Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 29,
+        "mean_latency_ms": 90,
+        "median_latency_ms": 90,
+        "p95_latency_ms": 90,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 29,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 29,
+          "unknown": 2,
+          "errors": 1,
+          "frames": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9565217391304348,
+            "f1": 0.9777777777777777,
+            "tn": 4
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-reception-0315"
+          ],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "test",
+      "mock_profile": "obstructed",
+      "mock_budget_usd": 0.00232
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 15,
+      "max_side": 512,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0315",
+            "predicted_event_id": "mock-reception-15-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0315",
+            "predicted_frame_id": "reception-0315",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 4,
+        "sampled": 29,
+        "unknown": 2,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 2,
+        "unknown_rate": 0.06896551724137931,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0375",
+            "timestamp": "2026-12-19T10:06:15Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 29,
+        "mean_latency_ms": 145,
+        "median_latency_ms": 145,
+        "p95_latency_ms": 145,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 29,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 29,
+          "unknown": 2,
+          "errors": 0,
+          "frames": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 4
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "test",
+      "mock_profile": "late",
+      "mock_budget_usd": 0.00435
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 15,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0315",
+            "predicted_event_id": "mock-reception-15-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0315",
+            "predicted_frame_id": "reception-0315",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 4,
+        "sampled": 29,
+        "unknown": 2,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 2,
+        "unknown_rate": 0.06896551724137931,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0375",
+            "timestamp": "2026-12-19T10:06:15Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 29,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 29,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 29,
+          "unknown": 2,
+          "errors": 0,
+          "frames": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 4
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "test",
+      "mock_profile": "perfect",
+      "mock_budget_usd": 0.00899
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 384,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-reception-0330",
+            "camera_id": "C2",
+            "zone_id": "Z2",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T10:00:30Z",
+            "observed_at": "2026-12-19T10:05:30Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "reception-0330",
+            "end_reason": null
+          }
+        ],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1": 0.9523809523809523,
+        "tn": 3,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 1,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.06666666666666667,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0120",
+            "timestamp": "2026-12-19T10:02:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "error",
+            "issue": "missed_empty",
+            "reason": "mock error"
+          },
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 90,
+        "median_latency_ms": 90,
+        "p95_latency_ms": 90,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 1,
+          "frames": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523,
+            "tn": 3
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-reception-0330"
+          ],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "test",
+      "mock_profile": "obstructed",
+      "mock_budget_usd": 0.0012
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 512,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0330",
+            "predicted_event_id": "mock-reception-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0330",
+            "predicted_frame_id": "reception-0330",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 145,
+        "median_latency_ms": 145,
+        "p95_latency_ms": 145,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "test",
+      "mock_profile": "late",
+      "mock_budget_usd": 0.00225
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0330",
+            "predicted_event_id": "mock-reception-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0330",
+            "predicted_frame_id": "reception-0330",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "test",
+      "mock_profile": "perfect",
+      "mock_budget_usd": 0.00465
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 60,
+      "max_side": 384,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "matches": [],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8888888888888888,
+        "tn": 3,
+        "sampled": 8,
+        "unknown": 0,
+        "errors": 1,
+        "missing": 0,
+        "excluded_truth": 0,
+        "unknown_rate": 0.0,
+        "error_rate": 0.125,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0120",
+            "timestamp": "2026-12-19T10:02:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "error",
+            "issue": "missed_empty",
+            "reason": "mock error"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 8,
+        "mean_latency_ms": 90,
+        "median_latency_ms": 90.0,
+        "p95_latency_ms": 90,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 8,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 8,
+          "unknown": 0,
+          "errors": 1,
+          "frames": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888,
+            "tn": 3
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "test",
+      "mock_profile": "obstructed",
+      "mock_budget_usd": 0.00064
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 60,
+      "max_side": 512,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "matches": [],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 8,
+        "unknown": 0,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 0,
+        "unknown_rate": 0.0,
+        "error_rate": 0.0,
+        "problems": []
+      },
+      "performance": {
+        "latency_count": 8,
+        "mean_latency_ms": 145,
+        "median_latency_ms": 145.0,
+        "p95_latency_ms": 145,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 8,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 8,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "test",
+      "mock_profile": "late",
+      "mock_budget_usd": 0.0012
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 60,
+      "max_side": 768,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "matches": [],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 8,
+        "unknown": 0,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 0,
+        "unknown_rate": 0.0,
+        "error_rate": 0.0,
+        "problems": []
+      },
+      "performance": {
+        "latency_count": 8,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 8,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 8,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "test",
+      "mock_profile": "perfect",
+      "mock_budget_usd": 0.00248
+    }
+  ],
+  "scenarios": {
+    "perfect": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0330",
+            "predicted_event_id": "mock-reception-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0330",
+            "predicted_frame_id": "reception-0330",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "missed": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-reception-0330",
+            "camera_id": "C2",
+            "zone_id": "Z2",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T10:00:30Z",
+            "observed_at": "2026-12-19T10:05:30Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "reception-0330",
+            "end_reason": null
+          }
+        ],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-reception-0330"
+          ],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "extra": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0330",
+            "predicted_event_id": "mock-reception-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0330",
+            "predicted_frame_id": "reception-0330",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [
+          {
+            "schema_version": "3.0",
+            "event_id": "mock-reception-30-extra",
+            "camera_id": "C2",
+            "zone_id": "Z2",
+            "rule_id": "demo-empty",
+            "start_at": "2026-12-19T10:01:00Z",
+            "action": "opened",
+            "observed_at": "2026-12-19T10:06:00Z",
+            "duration_seconds": 300,
+            "evidence_frame_id": "reception-0360",
+            "end_reason": null
+          }
+        ],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": [
+            "mock-reception-30-extra"
+          ]
+        }
+      ]
+    },
+    "duplicate": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0330",
+            "predicted_event_id": "mock-reception-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0330",
+            "predicted_frame_id": "reception-0330",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [
+          {
+            "schema_version": "3.0",
+            "event_id": "mock-reception-30-copy",
+            "camera_id": "C2",
+            "zone_id": "Z2",
+            "rule_id": "demo-empty",
+            "start_at": "2026-12-19T10:00:30Z",
+            "action": "opened",
+            "observed_at": "2026-12-19T10:05:30Z",
+            "duration_seconds": 300,
+            "evidence_frame_id": "reception-0330",
+            "end_reason": null
+          }
+        ],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": [
+            "mock-reception-30-copy"
+          ]
+        }
+      ]
+    },
+    "wrong_zone": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-reception-0330",
+            "camera_id": "C2",
+            "zone_id": "Z2",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T10:00:30Z",
+            "observed_at": "2026-12-19T10:05:30Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "reception-0330",
+            "end_reason": null
+          }
+        ],
+        "extra": [
+          {
+            "schema_version": "3.0",
+            "event_id": "mock-reception-30-base",
+            "camera_id": "C2",
+            "zone_id": "other-zone",
+            "rule_id": "demo-empty",
+            "start_at": "2026-12-19T10:00:30Z",
+            "action": "opened",
+            "observed_at": "2026-12-19T10:05:30Z",
+            "duration_seconds": 300,
+            "evidence_frame_id": "reception-0330",
+            "end_reason": null
+          }
+        ],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-reception-0330"
+          ],
+          "extra_event_ids": [
+            "mock-reception-30-base"
+          ]
+        }
+      ]
+    },
+    "unknown_frame": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0330",
+            "predicted_event_id": "mock-reception-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0330",
+            "predicted_frame_id": "reception-0330",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 2,
+        "sampled": 15,
+        "unknown": 2,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.13333333333333333,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0000",
+            "timestamp": "2026-12-19T10:00:00Z",
+            "expected_occupied": true,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "unresolved_occupied",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 2,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 2
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "error_frame": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0330",
+            "predicted_event_id": "mock-reception-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0330",
+            "predicted_frame_id": "reception-0330",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 2,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 1,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.06666666666666667,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0000",
+            "timestamp": "2026-12-19T10:00:00Z",
+            "expected_occupied": true,
+            "predicted_occupied": null,
+            "status": "error",
+            "issue": "unresolved_occupied",
+            "reason": "mock error"
+          },
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 15,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 1,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 2
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "absent_cost": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 1,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-reception-0330",
+            "predicted_event_id": "mock-reception-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "reception-0330",
+            "predicted_frame_id": "reception-0330",
+            "sequence_id": "reception"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 3,
+        "sampled": 15,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.06666666666666667,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "reception",
+            "frame_id": "reception-0390",
+            "timestamp": "2026-12-19T10:06:30Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 15,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240,
+        "p95_latency_ms": 240,
+        "known_cost_usd": null,
+        "known_cost_count": 0,
+        "missing_cost_count": 15,
+        "total_cost_usd": null
+      },
+      "sequences": [
+        {
+          "sequence_id": "reception",
+          "sampled": 15,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 3
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    }
+  }
+}

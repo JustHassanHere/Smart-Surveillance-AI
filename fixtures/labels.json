@@ -1,0 +1,110 @@
+[
+  {
+    "sequence_id": "checkout",
+    "group_id": "green-register",
+    "split": "dev",
+    "camera_id": "C1",
+    "zone_id": "Z1",
+    "zone_description": "Cashier position at the green checkout",
+    "start_at": "2026-12-19T09:00:00Z",
+    "last_s": 360,
+    "roi": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "labels": [
+      [
+        0,
+        315,
+        "empty",
+        "checkout-empty.jpg"
+      ],
+      [
+        330,
+        345,
+        "occupied",
+        "checkout-occupied.jpg"
+      ],
+      [
+        360,
+        360,
+        "unclear",
+        "checkout-unclear.jpg"
+      ]
+    ]
+  },
+  {
+    "sequence_id": "reception",
+    "group_id": "blue-reception",
+    "split": "test",
+    "camera_id": "C2",
+    "zone_id": "Z2",
+    "zone_description": "Seat and standing space at the blue desk",
+    "start_at": "2026-12-19T10:00:00Z",
+    "last_s": 420,
+    "roi": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "labels": [
+      [
+        0,
+        0,
+        "occupied",
+        "reception-occupied.jpg"
+      ],
+      [
+        15,
+        345,
+        "empty",
+        "reception-empty.jpg"
+      ],
+      [
+        360,
+        360,
+        "occupied",
+        "reception-occupied.jpg"
+      ],
+      [
+        375,
+        390,
+        "unclear",
+        "reception-unclear.jpg"
+      ],
+      [
+        405,
+        420,
+        "occupied",
+        "reception-occupied.jpg"
+      ]
+    ]
+  },
+  {
+    "sequence_id": "studio",
+    "group_id": "poly-haven-studio",
+    "split": "dev",
+    "camera_id": "C3",
+    "zone_id": "Z3",
+    "zone_description": "Workstations along the left windows",
+    "start_at": "2026-12-19T11:00:00Z",
+    "last_s": 0,
+    "roi": [
+      0,
+      0.36,
+      0.27,
+      0.4
+    ],
+    "labels": [
+      [
+        0,
+        0,
+        "empty",
+        "studio.jpg"
+      ]
+    ]
+  }
+]

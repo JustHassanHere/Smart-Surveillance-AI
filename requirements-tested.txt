@@ -1,0 +1,12 @@
+# Pinned Python 3.11 Windows environment. Install the project with pip install -e ".[test]".
+av==16.1.0
+colorama==0.4.6
+iniconfig==2.3.1
+numpy==2.4.3
+packaging==26.4
+pillow==12.2.0
+pluggy==1.7.0
+Pygments==2.21.1
+pytest==9.0.2
+charset-normalizer==3.5.3
+reportlab==4.4.10

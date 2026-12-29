@@ -1,0 +1,2418 @@
+{
+  "schema_version": "3.0",
+  "mode": "mock",
+  "config": {
+    "interval_seconds": 30,
+    "max_side": 768,
+    "jpeg_quality": 80,
+    "inference": {
+      "provider": "mock",
+      "model": "mock-v1",
+      "scenario": "perfect"
+    }
+  },
+  "note": "Synthetic mock responses, latency and illustrative budget. No real performance claims.",
+  "baseline": {
+    "schema_version": "3.0",
+    "mode": "mock",
+    "sequence_count": 2,
+    "interval_seconds": 30,
+    "max_side": 768,
+    "events": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "matches": [
+        {
+          "expected_event_id": "expected-checkout-0300",
+          "predicted_event_id": "mock-checkout-30-base",
+          "detection_delay_seconds": 0.0,
+          "start_error_seconds": 0.0,
+          "expected_frame_id": "checkout-0300",
+          "predicted_frame_id": "checkout-0300",
+          "sequence_id": "checkout"
+        }
+      ],
+      "missed": [],
+      "extra": [],
+      "detection_delay_seconds": [
+        0.0
+      ],
+      "mean_delay_seconds": 0.0
+    },
+    "frames": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tn": 1,
+      "sampled": 14,
+      "unknown": 1,
+      "errors": 0,
+      "missing": 0,
+      "excluded_truth": 1,
+      "unknown_rate": 0.07142857142857142,
+      "error_rate": 0.0,
+      "problems": [
+        {
+          "sequence_id": "checkout",
+          "frame_id": "checkout-0360",
+          "timestamp": "2026-12-19T09:06:00Z",
+          "expected_occupied": null,
+          "predicted_occupied": null,
+          "status": "unknown",
+          "issue": "excluded_truth",
+          "reason": "mock unknown"
+        }
+      ]
+    },
+    "performance": {
+      "latency_count": 14,
+      "mean_latency_ms": 240,
+      "median_latency_ms": 240.0,
+      "p95_latency_ms": 240,
+      "known_cost_usd": 0.0,
+      "known_cost_count": 14,
+      "missing_cost_count": 0,
+      "total_cost_usd": 0.0
+    },
+    "sequences": [
+      {
+        "sequence_id": "checkout",
+        "sampled": 13,
+        "unknown": 1,
+        "errors": 0,
+        "frames": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tn": 1
+        },
+        "events": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "missed_event_ids": [],
+        "extra_event_ids": []
+      },
+      {
+        "sequence_id": "studio",
+        "sampled": 1,
+        "unknown": 0,
+        "errors": 0,
+        "frames": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tn": 0
+        },
+        "events": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "missed_event_ids": [],
+        "extra_event_ids": []
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 15,
+      "max_side": 384,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-checkout-0300",
+            "camera_id": "C1",
+            "zone_id": "Z1",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T09:00:00Z",
+            "observed_at": "2026-12-19T09:05:00Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "checkout-0300",
+            "end_reason": null
+          }
+        ],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9565217391304348,
+        "f1": 0.9777777777777777,
+        "tn": 2,
+        "sampled": 26,
+        "unknown": 2,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07692307692307693,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0120",
+            "timestamp": "2026-12-19T09:02:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "missed_empty",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 26,
+        "mean_latency_ms": 90,
+        "median_latency_ms": 90.0,
+        "p95_latency_ms": 90,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 26,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 25,
+          "unknown": 2,
+          "errors": 0,
+          "frames": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9545454545454546,
+            "f1": 0.9767441860465116,
+            "tn": 2
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-checkout-0300"
+          ],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "dev",
+      "mock_profile": "obstructed",
+      "mock_budget_usd": 0.00208
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 15,
+      "max_side": 512,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-15-base",
+            "detection_delay_seconds": 15.0,
+            "start_error_seconds": 15.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0315",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          15.0
+        ],
+        "mean_delay_seconds": 15.0
+      },
+      "frames": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9565217391304348,
+        "f1": 0.9777777777777777,
+        "tn": 2,
+        "sampled": 26,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.038461538461538464,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0000",
+            "timestamp": "2026-12-19T09:00:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": true,
+            "status": "ok",
+            "issue": "missed_empty",
+            "reason": null
+          },
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 26,
+        "mean_latency_ms": 145,
+        "median_latency_ms": 145.0,
+        "p95_latency_ms": 145,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 26,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 25,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9545454545454546,
+            "f1": 0.9767441860465116,
+            "tn": 2
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "dev",
+      "mock_profile": "late",
+      "mock_budget_usd": 0.0039
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 15,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-15-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0300",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 2,
+        "sampled": 26,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.038461538461538464,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 26,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 26,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 25,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 2
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "dev",
+      "mock_profile": "perfect",
+      "mock_budget_usd": 0.00806
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 384,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-checkout-0300",
+            "camera_id": "C1",
+            "zone_id": "Z1",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T09:00:00Z",
+            "observed_at": "2026-12-19T09:05:00Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "checkout-0300",
+            "end_reason": null
+          }
+        ],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 2,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.14285714285714285,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0120",
+            "timestamp": "2026-12-19T09:02:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "missed_empty",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 90,
+        "median_latency_ms": 90.0,
+        "p95_latency_ms": 90,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 2,
+          "errors": 0,
+          "frames": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523,
+            "tn": 1
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-checkout-0300"
+          ],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "dev",
+      "mock_profile": "obstructed",
+      "mock_budget_usd": 0.00112
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 512,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-checkout-0300",
+            "camera_id": "C1",
+            "zone_id": "Z1",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T09:00:00Z",
+            "observed_at": "2026-12-19T09:05:00Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "checkout-0300",
+            "end_reason": null
+          }
+        ],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07142857142857142,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0000",
+            "timestamp": "2026-12-19T09:00:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": true,
+            "status": "ok",
+            "issue": "missed_empty",
+            "reason": null
+          },
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 145,
+        "median_latency_ms": 145.0,
+        "p95_latency_ms": 145,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523,
+            "tn": 1
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-checkout-0300"
+          ],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "dev",
+      "mock_profile": "late",
+      "mock_budget_usd": 0.0021
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0300",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07142857142857142,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 1
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "dev",
+      "mock_profile": "perfect",
+      "mock_budget_usd": 0.00434
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 60,
+      "max_side": 384,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-checkout-0300",
+            "camera_id": "C1",
+            "zone_id": "Z1",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T09:00:00Z",
+            "observed_at": "2026-12-19T09:05:00Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "checkout-0300",
+            "end_reason": null
+          }
+        ],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231,
+        "tn": 0,
+        "sampled": 8,
+        "unknown": 2,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.25,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0120",
+            "timestamp": "2026-12-19T09:02:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "missed_empty",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 8,
+        "mean_latency_ms": 90,
+        "median_latency_ms": 90.0,
+        "p95_latency_ms": 90,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 8,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 7,
+          "unknown": 2,
+          "errors": 0,
+          "frames": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-checkout-0300"
+          ],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "dev",
+      "mock_profile": "obstructed",
+      "mock_budget_usd": 0.00064
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 60,
+      "max_side": 512,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-checkout-0300",
+            "camera_id": "C1",
+            "zone_id": "Z1",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T09:00:00Z",
+            "observed_at": "2026-12-19T09:05:00Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "checkout-0300",
+            "end_reason": null
+          }
+        ],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231,
+        "tn": 0,
+        "sampled": 8,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.125,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0000",
+            "timestamp": "2026-12-19T09:00:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": true,
+            "status": "ok",
+            "issue": "missed_empty",
+            "reason": null
+          },
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 8,
+        "mean_latency_ms": 145,
+        "median_latency_ms": 145.0,
+        "p95_latency_ms": 145,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 8,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 7,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-checkout-0300"
+          ],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "dev",
+      "mock_profile": "late",
+      "mock_budget_usd": 0.0012
+    },
+    {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 60,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-60-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0300",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 0,
+        "sampled": 8,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.125,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 8,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 8,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 7,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ],
+      "split": "dev",
+      "mock_profile": "perfect",
+      "mock_budget_usd": 0.00248
+    }
+  ],
+  "scenarios": {
+    "perfect": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0300",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07142857142857142,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 1
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "missed": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-checkout-0300",
+            "camera_id": "C1",
+            "zone_id": "Z1",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T09:00:00Z",
+            "observed_at": "2026-12-19T09:05:00Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "checkout-0300",
+            "end_reason": null
+          }
+        ],
+        "extra": [],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07142857142857142,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 1
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-checkout-0300"
+          ],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "extra": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0300",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [
+          {
+            "schema_version": "3.0",
+            "event_id": "mock-checkout-30-extra",
+            "camera_id": "C1",
+            "zone_id": "Z1",
+            "rule_id": "demo-empty",
+            "start_at": "2026-12-19T09:01:00Z",
+            "action": "opened",
+            "observed_at": "2026-12-19T09:06:00Z",
+            "duration_seconds": 300,
+            "evidence_frame_id": "checkout-0360",
+            "end_reason": null
+          }
+        ],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07142857142857142,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 1
+          },
+          "events": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": [
+            "mock-checkout-30-extra"
+          ]
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "duplicate": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0300",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [
+          {
+            "schema_version": "3.0",
+            "event_id": "mock-checkout-30-copy",
+            "camera_id": "C1",
+            "zone_id": "Z1",
+            "rule_id": "demo-empty",
+            "start_at": "2026-12-19T09:00:00Z",
+            "action": "opened",
+            "observed_at": "2026-12-19T09:05:00Z",
+            "duration_seconds": 300,
+            "evidence_frame_id": "checkout-0300",
+            "end_reason": null
+          }
+        ],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07142857142857142,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 1
+          },
+          "events": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": [
+            "mock-checkout-30-copy"
+          ]
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "wrong_zone": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "matches": [],
+        "missed": [
+          {
+            "schema_version": "3.0",
+            "event_id": "expected-checkout-0300",
+            "camera_id": "C1",
+            "zone_id": "Z1",
+            "rule_id": "demo-empty",
+            "action": "opened",
+            "start_at": "2026-12-19T09:00:00Z",
+            "observed_at": "2026-12-19T09:05:00Z",
+            "duration_seconds": 300.0,
+            "evidence_frame_id": "checkout-0300",
+            "end_reason": null
+          }
+        ],
+        "extra": [
+          {
+            "schema_version": "3.0",
+            "event_id": "mock-checkout-30-base",
+            "camera_id": "C1",
+            "zone_id": "other-zone",
+            "rule_id": "demo-empty",
+            "start_at": "2026-12-19T09:00:00Z",
+            "action": "opened",
+            "observed_at": "2026-12-19T09:05:00Z",
+            "duration_seconds": 300,
+            "evidence_frame_id": "checkout-0300",
+            "end_reason": null
+          }
+        ],
+        "detection_delay_seconds": [],
+        "mean_delay_seconds": null
+      },
+      "frames": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07142857142857142,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 1
+          },
+          "events": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "missed_event_ids": [
+            "expected-checkout-0300"
+          ],
+          "extra_event_ids": [
+            "mock-checkout-30-base"
+          ]
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "unknown_frame": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0300",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 3,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.21428571428571427,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0000",
+            "timestamp": "2026-12-19T09:00:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "missed_empty",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "studio",
+            "frame_id": "studio-0000",
+            "timestamp": "2026-12-19T11:00:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "missed_empty",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 2,
+          "errors": 0,
+          "frames": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523,
+            "tn": 1
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "error_frame": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0300",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 1,
+        "errors": 2,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07142857142857142,
+        "error_rate": 0.14285714285714285,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0000",
+            "timestamp": "2026-12-19T09:00:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "error",
+            "issue": "missed_empty",
+            "reason": "mock error"
+          },
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          },
+          {
+            "sequence_id": "studio",
+            "frame_id": "studio-0000",
+            "timestamp": "2026-12-19T11:00:00Z",
+            "expected_occupied": false,
+            "predicted_occupied": null,
+            "status": "error",
+            "issue": "missed_empty",
+            "reason": "mock error"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": 0.0,
+        "known_cost_count": 14,
+        "missing_cost_count": 0,
+        "total_cost_usd": 0.0
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 1,
+          "errors": 1,
+          "frames": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1": 0.9523809523809523,
+            "tn": 1
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 1,
+          "frames": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    },
+    "absent_cost": {
+      "schema_version": "3.0",
+      "mode": "mock",
+      "sequence_count": 2,
+      "interval_seconds": 30,
+      "max_side": 768,
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matches": [
+          {
+            "expected_event_id": "expected-checkout-0300",
+            "predicted_event_id": "mock-checkout-30-base",
+            "detection_delay_seconds": 0.0,
+            "start_error_seconds": 0.0,
+            "expected_frame_id": "checkout-0300",
+            "predicted_frame_id": "checkout-0300",
+            "sequence_id": "checkout"
+          }
+        ],
+        "missed": [],
+        "extra": [],
+        "detection_delay_seconds": [
+          0.0
+        ],
+        "mean_delay_seconds": 0.0
+      },
+      "frames": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tn": 1,
+        "sampled": 14,
+        "unknown": 1,
+        "errors": 0,
+        "missing": 0,
+        "excluded_truth": 1,
+        "unknown_rate": 0.07142857142857142,
+        "error_rate": 0.0,
+        "problems": [
+          {
+            "sequence_id": "checkout",
+            "frame_id": "checkout-0360",
+            "timestamp": "2026-12-19T09:06:00Z",
+            "expected_occupied": null,
+            "predicted_occupied": null,
+            "status": "unknown",
+            "issue": "excluded_truth",
+            "reason": "mock unknown"
+          }
+        ]
+      },
+      "performance": {
+        "latency_count": 14,
+        "mean_latency_ms": 240,
+        "median_latency_ms": 240.0,
+        "p95_latency_ms": 240,
+        "known_cost_usd": null,
+        "known_cost_count": 0,
+        "missing_cost_count": 14,
+        "total_cost_usd": null
+      },
+      "sequences": [
+        {
+          "sequence_id": "checkout",
+          "sampled": 13,
+          "unknown": 1,
+          "errors": 0,
+          "frames": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 1
+          },
+          "events": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        },
+        {
+          "sequence_id": "studio",
+          "sampled": 1,
+          "unknown": 0,
+          "errors": 0,
+          "frames": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tn": 0
+          },
+          "events": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "missed_event_ids": [],
+          "extra_event_ids": []
+        }
+      ]
+    }
+  }
+}

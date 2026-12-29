@@ -1,0 +1,10 @@
+local_filename,group_id,split,label,source_url,author,license_or_permission,access_date,notes
+fixtures/media/checkout.mp4,green-register,dev,empty|occupied|unclear,local:green-register,Project team,Original synthetic sample for offline educational use,2026-12-29,1 fps staged sequence. Empty 0-329s occupied 330-359s unclear 360-374s
+fixtures/media/checkout-empty.jpg,green-register,dev,empty,fixtures/media/checkout.mp4,Project team,Original synthetic sample,2026-12-29,Extracted at 0s
+fixtures/media/checkout-occupied.jpg,green-register,dev,occupied,fixtures/media/checkout.mp4,Project team,Original synthetic sample,2026-12-29,Extracted at 330s
+fixtures/media/checkout-unclear.jpg,green-register,dev,unclear,fixtures/media/checkout.mp4,Project team,Original synthetic sample,2026-12-29,Extracted at 360s
+fixtures/media/reception.mp4,blue-reception,test,occupied|empty|unclear,local:blue-reception,Project team,Original synthetic sample for offline educational use,2026-12-29,1 fps staged sequence. Occupied 0-14s empty 15-359s occupied 360-374s unclear 375-404s occupied 405-434s
+fixtures/media/reception-empty.jpg,blue-reception,test,empty,fixtures/media/reception.mp4,Project team,Original synthetic sample,2026-12-29,Extracted at 15s
+fixtures/media/reception-occupied.jpg,blue-reception,test,occupied,fixtures/media/reception.mp4,Project team,Original synthetic sample,2026-12-29,Extracted at 0s
+fixtures/media/reception-unclear.jpg,blue-reception,test,unclear,fixtures/media/reception.mp4,Project team,Original synthetic sample,2026-12-29,Extracted at 375s
+fixtures/media/studio.jpg,poly-haven-studio,dev,empty,https://polyhaven.com/a/poly_haven_studio,Greg Zaal,CC0 1.0 https://polyhaven.com/license,2026-12-29,Tone mapped from the 1k HDR asset. Left desks only. No API upload.

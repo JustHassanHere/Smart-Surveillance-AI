@@ -1,0 +1,194 @@
+{
+  "settings": {
+    "15x384": {
+      "profile": "obstructed",
+      "latency_ms": 90,
+      "simulated_usd_per_call": 0.00008
+    },
+    "15x512": {
+      "profile": "late",
+      "latency_ms": 145,
+      "simulated_usd_per_call": 0.00015
+    },
+    "15x768": {
+      "profile": "perfect",
+      "latency_ms": 240,
+      "simulated_usd_per_call": 0.00031
+    },
+    "30x384": {
+      "profile": "obstructed",
+      "latency_ms": 90,
+      "simulated_usd_per_call": 0.00008
+    },
+    "30x512": {
+      "profile": "late",
+      "latency_ms": 145,
+      "simulated_usd_per_call": 0.00015
+    },
+    "30x768": {
+      "profile": "perfect",
+      "latency_ms": 240,
+      "simulated_usd_per_call": 0.00031
+    },
+    "60x384": {
+      "profile": "obstructed",
+      "latency_ms": 90,
+      "simulated_usd_per_call": 0.00008
+    },
+    "60x512": {
+      "profile": "late",
+      "latency_ms": 145,
+      "simulated_usd_per_call": 0.00015
+    },
+    "60x768": {
+      "profile": "perfect",
+      "latency_ms": 240,
+      "simulated_usd_per_call": 0.00031
+    }
+  },
+  "scenarios": {
+    "perfect": {},
+    "missed": {
+      "event": "miss"
+    },
+    "extra": {
+      "event": "extra"
+    },
+    "duplicate": {
+      "event": "duplicate"
+    },
+    "wrong_zone": {
+      "event": "wrong_zone"
+    },
+    "unknown_frame": {
+      "override": "unknown"
+    },
+    "error_frame": {
+      "override": "error"
+    },
+    "absent_cost": {
+      "null_cost": true
+    }
+  },
+  "sequences": {
+    "checkout": {
+      "answers": [
+        [
+          0,
+          "empty"
+        ],
+        [
+          330,
+          "occupied"
+        ],
+        [
+          360,
+          "unknown"
+        ]
+      ],
+      "open_close": {
+        "15": [
+          0,
+          300,
+          330
+        ],
+        "30": [
+          0,
+          300,
+          330
+        ],
+        "60": [
+          0,
+          300,
+          360
+        ]
+      },
+      "overrides": {
+        "obstructed": {
+          "120": "unknown"
+        },
+        "late": {
+          "0": "occupied"
+        }
+      },
+      "profiles": {
+        "obstructed": {
+          "15": null,
+          "30": null,
+          "60": null
+        },
+        "late": {
+          "15": [
+            15,
+            315,
+            330
+          ],
+          "30": null,
+          "60": null
+        }
+      }
+    },
+    "reception": {
+      "answers": [
+        [
+          0,
+          "occupied"
+        ],
+        [
+          15,
+          "empty"
+        ],
+        [
+          360,
+          "occupied"
+        ],
+        [
+          375,
+          "unknown"
+        ],
+        [
+          405,
+          "occupied"
+        ]
+      ],
+      "open_close": {
+        "15": [
+          15,
+          315,
+          360
+        ],
+        "30": [
+          30,
+          330,
+          360
+        ],
+        "60": null
+      },
+      "overrides": {
+        "obstructed": {
+          "120": "error"
+        }
+      },
+      "profiles": {
+        "obstructed": {
+          "15": null,
+          "30": null,
+          "60": null
+        }
+      }
+    },
+    "studio": {
+      "answers": [
+        [
+          0,
+          "empty"
+        ]
+      ],
+      "open_close": {
+        "15": null,
+        "30": null,
+        "60": null
+      }
+    }
+  }
+}
